@@ -1,6 +1,9 @@
 # Episode content
 
-The homepage contains a curated starter episode and three selected Car Talk episodes, not a live latest-episode feed. Dates and approximate durations are shown explicitly. Verified against Apple Podcasts and the Spotify embed on October 22, 2026.
+The homepage features the latest verified full interview alongside an evergreen short Car Talk and three archive picks. It is curated, not a live feed. Dates and approximate durations are shown explicitly. Verified against Spotify, Apple’s catalog API, and the Riverside publisher feed on November 20, 2026.
+
+- Latest interview: 01: Giuseppe Minichino, November 19, 2026, 50:05 (displayed as about 50 minutes). Spotify: 2NmkF8ReBg0dxeW8yOKRNs. Apple: 1000802945239.
+- All five selections have verified direct Spotify and Apple links. CT04 Spotify: 7C8WrOem7ywtt6L7F2OS8i; CT03: 7h3wPNNzDCQ4xvNuZHZFAL; CT02: 1TCNLQDdxSEvnCNa9fYrcu.
 
 - Show: https://podcasts.apple.com/us/podcast/the-adam-mattis-show/id1870415107
 - Featured: CT05: Self-Limiting Belief, March 16, 2026, about four minutes. Spotify episode ID: 1YqYza4L6XXbCLCMe2fXyf. Apple episode ID: 1000755574478.

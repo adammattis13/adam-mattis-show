@@ -52,8 +52,24 @@ for node in graph:
 hash_value = 'sha256-' + base64.b64encode(hashlib.sha256(raw.encode()).digest()).decode()
 assert hash_value in html and hash_value in (ROOT / 'dist/_headers').read_text()
 urls = ET.parse(ROOT / 'dist/sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-assert [u.text for u in urls] == [BASE]
+assert [u.text for u in urls] == [BASE, BASE + "privacy.html"]
 assert 'Sitemap: ' + BASE + 'sitemap.xml' in (ROOT / 'dist/robots.txt').read_text()
-for name in ('index.html', '_headers', 'robots.txt', 'sitemap.xml'):
+for name in ('index.html', 'privacy.html', '_headers', 'robots.txt', 'sitemap.xml'):
     assert (ROOT / name).read_bytes() == (ROOT / 'dist' / name).read_bytes()
 print('PASS: canonical, entity graph, visible FAQ parity, episode anchors, CSP hash, sitemap, robots, build parity')
+
+headers = json.loads((ROOT / 'vercel.json').read_text())['headers'][0]['headers']
+live = {h['key']: h['value'] for h in headers}
+assert hash_value in live['Content-Security-Policy']
+assert "frame-ancestors 'none'" in live['Content-Security-Policy']
+assert live['X-Frame-Options'] == 'DENY'
+assert live['X-Content-Type-Options'] == 'nosniff'
+assert live['Referrer-Policy'] == 'strict-origin-when-cross-origin'
+for name, value in live.items():
+    assert name + ': ' + value in (ROOT / 'dist/_headers').read_text()
+privacy = (ROOT / 'dist/privacy.html').read_text()
+assert 'href="#main"' in privacy
+assert 'href="/privacy.html"' in html
+assert 'G-LPMFJTRBE5' in privacy
+assert 'https://open.spotify.com' in live['Permissions-Policy']
+print('PASS: Vercel/header parity, anti-framing, privacy navigation and Spotify permissions')

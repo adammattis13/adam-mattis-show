@@ -1,0 +1,58 @@
+{
+  "conversations": [
+    {
+      "id": "giuseppe-minichino",
+      "number": "01",
+      "title": "Giuseppe Minichino",
+      "date": "2026-11-19",
+      "minutes": 50,
+      "summary": "Giuseppe went from nursing in Connecticut to building a marketing agency in Chattanooga.",
+      "spotify": "https://open.spotify.com/episode/2NmkF8ReBg0dxeW8yOKRNs",
+      "apple": "https://podcasts.apple.com/us/podcast/01-giuseppe-minichino/id1870415107?i=1000802945239",
+      "cover": "assets/giuseppe-minichino.png"
+    }
+  ],
+  "featured_short": {
+    "id": "self-limiting-belief",
+    "number": "05",
+    "title": "Self-Limiting Belief",
+    "date": "2026-03-16",
+    "minutes": 4,
+    "summary": "You don’t have to feel ready to take the next step. A young snowboarder’s fearless outlook prompts Adam to reflect on what happens when we act despite uncertainty.",
+    "spotify": "https://open.spotify.com/episode/1YqYza4L6XXbCLCMe2fXyf",
+    "apple": "https://podcasts.apple.com/us/podcast/ct05-self-limiting-belief/id1870415107?i=1000755574478",
+    "art_title": "Do it scared."
+  },
+  "shorts": [
+    {
+      "id": "stop-blaming-leadership",
+      "number": "04",
+      "title": "Stop Blaming Leadership",
+      "date": "2026-03-09",
+      "minutes": 4,
+      "summary": "See the pressures behind executive decisions and make a stronger case for change.",
+      "spotify": "https://open.spotify.com/episode/7C8WrOem7ywtt6L7F2OS8i",
+      "apple": "https://podcasts.apple.com/us/podcast/ct04-stop-blaming-leadership/id1870415107?i=1000754067605"
+    },
+    {
+      "id": "find-your-creative-outlet",
+      "number": "03",
+      "title": "Find Your Creative Outlet",
+      "date": "2026-02-23",
+      "minutes": 3,
+      "summary": "Pick up the camera, write the page, make the thing. Creativity starts with doing.",
+      "spotify": "https://open.spotify.com/episode/7h3wPNNzDCQ4xvNuZHZFAL",
+      "apple": "https://podcasts.apple.com/us/podcast/ct03-find-your-creative-outlet/id1870415107?i=1000751041247"
+    },
+    {
+      "id": "give-before-you-need",
+      "number": "02",
+      "title": "Give Before You Need",
+      "date": "2026-02-18",
+      "minutes": 3,
+      "summary": "Build relationships before you need a favor. Start with what you can give.",
+      "spotify": "https://open.spotify.com/episode/1TCNLQDdxSEvnCNa9fYrcu",
+      "apple": "https://podcasts.apple.com/us/podcast/ct02-give-before-you-need/id1870415107?i=1000750332904"
+    }
+  ]
+}

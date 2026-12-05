@@ -1,10 +1,10 @@
 """Validate search metadata, entity references, crawl files, and CSP integrity."""
 from pathlib import Path
 from html.parser import HTMLParser
-import base64
-import hashlib
 import json
 import re
+from html import unescape
+from build import SHORT_SERIES, STRUCTURED_DATA, signup_section
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +31,7 @@ page = Page()
 page.feed(html)
 assert page.h1s == 1
 assert page.canonicals == [BASE]
-raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1)
+raw = STRUCTURED_DATA.search(html)[2]
 graph = json.loads(raw)['@graph']
 ids = {node['@id'] for node in graph}
 assert len(ids) == len(graph)
@@ -49,18 +49,24 @@ for node in graph:
         for question in node['mainEntity']:
             assert question['name'] in html
             assert question['acceptedAnswer']['text'] in html
-hash_value = 'sha256-' + base64.b64encode(hashlib.sha256(raw.encode()).digest()).decode()
-assert hash_value in html and hash_value in (ROOT / 'dist/_headers').read_text()
+visible_source = unescape(STRUCTURED_DATA.sub("", html))
+assert "—" not in visible_source
+assert not re.search(r"\b(weekly|twice a week|once a week|SAFe)\b", visible_source)
+assert SHORT_SERIES in visible_source
+signup, form_source = signup_section()
+assert ('id="signup"' in html) == bool(signup)
+assert f"form-action {form_source};" in html
 urls = ET.parse(ROOT / 'dist/sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
 assert [u.text for u in urls] == [BASE, BASE + "privacy.html"]
 assert 'Sitemap: ' + BASE + 'sitemap.xml' in (ROOT / 'dist/robots.txt').read_text()
-for name in ('index.html', 'privacy.html', '_headers', 'robots.txt', 'sitemap.xml'):
+for name in ('privacy.html', '_headers', 'robots.txt', 'sitemap.xml'):
     assert (ROOT / name).read_bytes() == (ROOT / 'dist' / name).read_bytes()
-print('PASS: canonical, entity graph, visible FAQ parity, episode anchors, CSP hash, sitemap, robots, build parity')
+print('PASS: canonical, entity graph, visible FAQ parity, episode anchors, signup, sitemap, robots, build parity')
 
 headers = json.loads((ROOT / 'vercel.json').read_text())['headers'][0]['headers']
 live = {h['key']: h['value'] for h in headers}
-assert hash_value in live['Content-Security-Policy']
+assert f"form-action {form_source};" in live['Content-Security-Policy']
+assert "'unsafe-inline'" not in live['Content-Security-Policy']
 assert "frame-ancestors 'none'" in live['Content-Security-Policy']
 assert live['X-Frame-Options'] == 'DENY'
 assert live['X-Content-Type-Options'] == 'nosniff'

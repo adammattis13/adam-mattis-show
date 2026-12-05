@@ -14,4 +14,8 @@ The homepage features the latest verified full interview alongside an evergreen 
 
 Host background is grounded in the CT03 and CT04 episode descriptions. The candid brand voice is also reflected in Adam’s own writing at https://www.adammattis.com/.
 
-To refresh the selections, edit the featured article and episode rows in index.html. Keep each title, description, date, duration, accessible play label, and direct episode URL together. Link to an episode only after verifying it; do not substitute an invented guest, image, or review. Update both the artwork number and editorial text if the featured episode changes. Build again with python3 scripts/build.py.
+Edit `episodes.json` to update the homepage episode cards and podcast structured data. Use ISO dates, approximate minutes, stable anchor IDs, and verified direct Spotify and Apple links. Conversations sort newest first. Give each conversation a cover and a summary based on the recording. Leave the guest's exact turning point out unless the recording confirms it.
+
+Run `python3 scripts/build.py && python3 scripts/check-seo.py` from the repository root. Serve `dist` for local preview.
+
+Email signup is omitted by default. To enable it, choose a provider that accepts an HTML POST with an `email` field. Add its HTTPS origin to `form-action` in both `_headers` and `vercel.json`, set `PODCAST_SIGNUP_ENDPOINT` to the form URL, update the privacy policy, and verify a test signup before publishing.

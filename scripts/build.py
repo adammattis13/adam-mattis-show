@@ -114,6 +114,16 @@ def render_homepage():
     shorts = data["shorts"]
     signup, form_source = signup_section()
     html = (ROOT / "index.html").read_text()
+    # Use the same brand metadata and font request on both pages.
+    privacy = (ROOT / "privacy.html").read_text()
+    for marker in ('<meta name="theme-color"', '<link href="https://fonts.googleapis.com/css2'):
+        source = next(line for line in privacy.splitlines() if marker in line)
+        original = next(line for line in html.splitlines() if marker in line)
+        html = html.replace(original, source, 1)
+    hero = (ROOT / "templates/hero.html").read_text()
+    start = html.index('        <section class="hero"')
+    end = html.index('        <section class="signature-question"', start)
+    html = html[:start] + hero + html[end:]
     html = html.replace("{short_series}", escape(SHORT_SERIES))
     html = html.replace("{latest_conversation}", escape(conversations[0]["id"]))
     html = html.replace("{conversation_cards}", "\n".join(
